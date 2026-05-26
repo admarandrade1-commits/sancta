@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>{% block title %}Sancta — Artigos Religiosos{% endblock %}</title>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700&family=Lato:wght@300;400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+<div class="topbar">
+  <div class="topbar-inner">
+    <span>✉ info@sancta.pt</span>
+    <span>✝ Entrega em domicílio ou paróquia</span>
+    <span>📞 982 254 805</span>
+  </div>
+</div>
+<header class="header">
+  <div class="header-inner">
+    <a href="{{ url_for('index') }}" class="logo">
+      <span class="logo-cross">✝</span>
+      <div>
+        <div class="logo-name">SANCTA</div>
+        <div class="logo-sub">Artigos Religiosos</div>
+      </div>
+    </a>
+    <form class="search-form" action="{{ url_for('products') }}" method="get">
+      <input type="text" name="q" placeholder="Pesquisar artigos religiosos..." value="{{ request.args.get('q','') }}">
+      <button type="submit">🔍</button>
+    </form>
+    <div class="header-actions">
+      <a href="{{ url_for('cart') }}" class="cart-btn">
+        🛒 Cesto
+        {% set cart_count = session.get('cart', {})|length %}
+        {% if cart_count > 0 %}<span class="cart-badge">{{ cart_count }}</span>{% endif %}
+      </a>
+    </div>
+  </div>
+</header>
+<nav class="main-nav">
+  <div class="nav-inner">
+    <a href="{{ url_for('index') }}" {% if request.endpoint=='index' %}class="active"{% endif %}>Início</a>
+    <a href="{{ url_for('products') }}?categoria=1">Imaginária</a>
+    <a href="{{ url_for('products') }}?categoria=2">Orfebraria</a>
+    <a href="{{ url_for('products') }}?categoria=3">Ornamentos</a>
+    <a href="{{ url_for('products') }}?categoria=6">Cofrade</a>
+    <a href="{{ url_for('products') }}?categoria=5">Presentes</a>
+    <a href="{{ url_for('products') }}">Todos</a>
+  </div>
+</nav>
+<main>
+  {% block content %}{% endblock %}
+</main>
+<footer class="footer">
+  <div class="footer-inner">
+    <div class="footer-brand">
+      <div class="footer-logo">SANCTA</div>
+      <div class="footer-tagline">Beleza Sagrada para a Fé</div>
+      <div class="footer-divider"></div>
+      <p>Primavera 15, Baixo · 27002 Lugo<br>Tlf: 982 254 805</p>
+    </div>
+    <div class="footer-links">
+      <h4>Loja</h4>
+      <a href="{{ url_for('products') }}">Todos os Produtos</a>
+      <a href="{{ url_for('products') }}?categoria=1">Imaginária</a>
+      <a href="{{ url_for('products') }}?categoria=2">Orfebraria</a>
+      <a href="{{ url_for('products') }}?categoria=4">Consumíveis</a>
+    </div>
+    <div class="footer-links">
+      <h4>Apoio</h4>
+      <a href="#">Sobre nós</a>
+      <a href="#">Envios e Pagamentos</a>
+      <a href="#">Devoluções</a>
+      <a href="#">Contacto</a>
+    </div>
+    <div class="footer-trust">
+      <div class="trust-badge">⭐⭐⭐⭐⭐<br><small>4.8 / 5.0 · Trusted Shops</small></div>
+      <div class="trust-badge">🚚<br><small>Envio 24–48h</small></div>
+      <div class="trust-badge">🔒<br><small>Compra Segura</small></div>
+    </div>
+  </div>
+  <div class="footer-envios">
+  <div class="footer-envios-inner">
+    <div class="fe-bloco">
+      <div class="fe-titulo">Envios realizados com:</div>
+      <div class="fe-logos">
+        <span class="logo-envio gls">GLS</span>
+        <span class="logo-envio ups">UPS</span>
+        <span class="logo-envio ontime">Ontime</span>
+      </div>
+      <div class="fe-titulo" style="margin-top:1rem">Segue-nos:</div>
+      <div class="fe-social">
+        <a href="#" title="Facebook">f</a><a href="#" title="Twitter">t</a><a href="#" title="Pinterest">p</a><a href="#" title="Instagram">in</a>
+      </div>
+    </div>
+    <div class="fe-bloco">
+      <div class="fe-titulo">Apoio</div>
+      <a href="#">Sobre nós</a>
+      <a href="#">Envios e Pagamentos</a>
+      <a href="#">Contacto</a>
+    </div>
+    <div class="fe-bloco">
+      <div class="fe-titulo">Legalidade</div>
+      <a href="#">Privacidade</a>
+      <a href="#">Cookies</a>
+    </div>
+  </div>
+  <div class="fe-financiamento-logos">
+    <div class="fe-fin-item"><img src="https://upload.wikimedia.org/wikipedia/commons/thumb/b/b7/Flag_of_Europe.svg/40px-Flag_of_Europe.svg.png" alt="UE"> <span>Financiado pela União Europeia · NextGenerationEU</span></div>
+    <div class="fe-fin-item"><img src="https://upload.wikimedia.org/wikipedia/commons/thumb/8/89/Bandera_de_Espa%C3%B1a.svg/40px-Bandera_de_Espa%C3%B1a.svg.png" alt="España"> <span>Gobierno de España · Plan de Recuperación</span></div>
+  </div>
+  <div class="fe-financiamento-logos">
+    <div class="fe-fin-item"><img src="https://upload.wikimedia.org/wikipedia/commons/thumb/b/b7/Flag_of_Europe.svg/40px-Flag_of_Europe.svg.png"> <span><strong>Financiado pela União Europeia</strong> · NextGenerationEU</span></div>
+    <div class="fe-fin-item"><img src="https://upload.wikimedia.org/wikipedia/commons/thumb/1/13/Flag_of_Galicia.svg/40px-Flag_of_Galicia.svg.png"> <span><strong>Xunta de Galicia</strong> · Subvencións CO300C 2025</span></div>
+    <div class="fe-fin-item"><img src="https://upload.wikimedia.org/wikipedia/commons/thumb/8/89/Bandera_de_Espa%C3%B1a.svg/40px-Bandera_de_Espa%C3%B1a.svg.png"> <span><strong>Gobierno de España</strong> · Plan de Recuperación</span></div>
+    <div class="fe-fin-item">⭐⭐⭐⭐⭐ <span><strong>Trusted Shops</strong> · 4.8/5.0</span></div>
+  </div>
+  <div class="fe-bottom-bar">
+    <span>Sancta · 2026 · Primavera 15, Baixo · 27002 Lugo · Tlf: 982 254 805</span>
+    <span>⭐⭐⭐⭐⭐ Trusted Shops</span>
+  </div>
+  <div class="fe-financiamento">
+    <div class="fe-fin-item">🇪🇺 <strong>Financiado pela União Europeia</strong> · NextGenerationEU</div>
+    <div class="fe-fin-item">🏛️ <strong>Xunta de Galicia</strong> · Subvencións 2025</div>
+  </div>
+</div>
+<div class="footer-bottom">
+    <span>© 2026 Sancta Artigos Religiosos</span>
+    <a href="#">Privacidade</a>
+    <a href="#">Cookies</a>
+  </div>
+</footer>
+<script src="{{ url_for('static', filename='js/main.js') }}"></script>
+</body>
+</html>

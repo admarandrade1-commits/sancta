@@ -1,0 +1,22 @@
+{% extends 'base.html' %}
+{% block title %}Encomenda Confirmada — Sancta{% endblock %}
+{% block content %}
+<div class="container" style="padding-top:3rem; max-width:600px; text-align:center">
+  <div class="success-box">
+    <div class="success-icon">✝</div>
+    <h2>Encomenda Confirmada!</h2>
+    <div class="gold-line" style="margin:1rem auto"></div>
+    <p>Obrigado, <strong>{{ order.name }}</strong>!</p>
+    <p>A sua encomenda <strong>#{{ order.id }}</strong> foi recebida com sucesso.<br>
+       Receberá uma confirmação em <strong>{{ order.email }}</strong>.</p>
+    <div class="order-summary">
+      <div class="order-row"><span>Estado:</span><span class="badge-status">{{ order.status }}</span></div>
+      <div class="order-row"><span>Total:</span><span><strong>{{ "%.2f"|format(order.total) }}€</strong></span></div>
+      <div class="order-row"><span>Entrega:</span><span>{{ order.address }}</span></div>
+    </div>
+    <div class="success-actions">
+      <a href="{{ url_for('index') }}" class="btn-primary">← Voltar à Loja</a>
+    </div>
+  </div>
+</div>
+{% endblock %}

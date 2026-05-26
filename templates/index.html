@@ -1,0 +1,84 @@
+{% extends 'base.html' %}
+{% block title %}Sancta — Artigos Religiosos Premium{% endblock %}
+{% block content %}
+<section class="hero">
+  <div class="hero-slider">
+    <div class="hero-slide active" style="background-image:url('/static/img/slide3.jpg')"></div>
+    <div class="hero-slide" style="background-image:url('/static/img/slide2.jpg')"></div>
+    <div class="hero-slide" style="background-image:url('/static/img/slide1.jpg')"></div>
+  </div>
+  <div class="hero-dots">
+    <button class="hero-dot active" onclick="goSlide(0)"></button>
+    <button class="hero-dot" onclick="goSlide(1)"></button>
+    <button class="hero-dot" onclick="goSlide(2)"></button>
+  </div>
+  <div class="hero-inner">
+    </div>
+</section>
+
+<section class="tiempos-liturgicos">
+  <div class="container">
+    <div class="tl-grid">
+      <a href="{{ url_for('products') }}?categoria=1">Adviento</a>
+      <a href="{{ url_for('products') }}?categoria=1">Navidad</a>
+      <a href="{{ url_for('products') }}?categoria=1">Fiestas Marianas</a>
+      <a href="{{ url_for('products') }}?categoria=1">Procesiones y Fiestas Patronales</a>
+      <a href="{{ url_for('products') }}?categoria=6">Semana Santa</a>
+      <a href="{{ url_for('products') }}?categoria=6">Corpus Christi</a>
+      <a href="{{ url_for('products') }}?categoria=5">Sacramentos | Bautismo</a>
+      <a href="{{ url_for('products') }}?categoria=5">Sacramentos | 1ª Comunión</a>
+    </div>
+    <div class="tl-novedades">
+      <a href="/novedades">NOVEDADES</a>
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container">
+    <div class="section-header">
+      <div class="section-label">✦ Seleção</div>
+      <h2>Mais Vendidos</h2>
+      <div class="gold-line"></div>
+    </div>
+    <div class="product-grid">
+      {% for p in featured %}
+      <div class="product-card">
+        <a href="{{ url_for('product_detail', id=p.id) }}" class="product-img">
+          {% if p.image_url %}<img src="{{ p.image_url }}" alt="{{ p.name }}" style="width:100%;height:100%;object-fit:cover">{% else %}<span class="product-emoji">{{ p.emoji }}</span>{% endif %}
+          {% if p.discount_pct > 0 %}<span class="badge-sale">-{{ p.discount_pct }}%</span>{% endif %}
+          {% if not p.in_stock %}<span class="badge-out">Esgotado</span>{% endif %}
+        </a>
+        <div class="product-info">
+          <div class="product-cat">{{ p.category.name if p.category else '' }}</div>
+          <a href="{{ url_for('product_detail', id=p.id) }}" class="product-name">{{ p.name }}</a>
+          <div class="product-price">
+            {{ "%.2f"|format(p.price) }}€
+            {% if p.old_price %}<span class="old-price">{{ "%.2f"|format(p.old_price) }}€</span>{% endif %}
+          </div>
+          <div class="product-stars">★★★★★</div>
+          {% if p.in_stock %}
+          <form action="{{ url_for('add_to_cart', id=p.id) }}" method="post">
+            <button type="submit" class="btn-cart">+ Adicionar ao Cesto</button>
+          </form>
+          {% else %}
+          <button class="btn-cart disabled" disabled>Esgotado</button>
+          {% endif %}
+        </div>
+      </div>
+      {% endfor %}
+    </div>
+    <div class="section-footer">
+      <a href="{{ url_for('products') }}" class="btn-outline">Ver Todos os Produtos →</a>
+    </div>
+  </div>
+</section>
+<section class="trust-band">
+  <div class="container trust-grid">
+    <div class="trust-item"><div class="trust-icon">⭐</div><div class="trust-text"><strong>4.8 / 5.0</strong><br><small>Trusted Shops</small></div></div>
+    <div class="trust-item"><div class="trust-icon">🚚</div><div class="trust-text"><strong>Envio 24–48h</strong><br><small>Para toda a Península</small></div></div>
+    <div class="trust-item"><div class="trust-icon">🔒</div><div class="trust-text"><strong>Pagamento Seguro</strong><br><small>SSL certificado</small></div></div>
+    <div class="trust-item"><div class="trust-icon">✝</div><div class="trust-text"><strong>+30 anos</strong><br><small>de experiência</small></div></div>
+  </div>
+</section>
+{% endblock %}

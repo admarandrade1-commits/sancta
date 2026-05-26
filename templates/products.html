@@ -1,0 +1,62 @@
+{% extends 'base.html' %}
+{% block title %}Produtos — Sancta{% endblock %}
+{% block content %}
+<div class="container" style="padding-top:2rem">
+  <div class="shop-layout">
+    <aside class="sidebar">
+      <div class="sidebar-section">
+        <h3>Categorias</h3>
+        <a href="{{ url_for('products') }}" class="filter-link {% if not active_cat %}active{% endif %}">Todos os artigos</a>
+        {% for cat in categories %}
+        <a href="{{ url_for('products', categoria=cat.id) }}" class="filter-link {% if active_cat == cat.id %}active{% endif %}">
+          {{ cat.icon }} {{ cat.name }}
+        </a>
+        {% endfor %}
+      </div>
+    </aside>
+    <div class="shop-main">
+      <div class="shop-bar">
+        <div class="shop-count">{{ products|length }} produto(s) encontrado(s)</div>
+        {% if search %}
+        <div class="shop-search-tag">Pesquisa: "{{ search }}" <a href="{{ url_for('products') }}">✕</a></div>
+        {% endif %}
+      </div>
+      {% if products %}
+      <div class="product-grid">
+        {% for p in products %}
+        <div class="product-card">
+          <a href="{{ url_for('product_detail', id=p.id) }}" class="product-img">
+            {% if p.image_url %}<img src="{{ p.image_url }}" alt="{{ p.name }}" style="width:100%;height:100%;object-fit:contain;padding:8px">{% else %}<span class="product-emoji">{{ p.emoji }}</span>{% endif %}
+            {% if p.discount_pct > 0 %}<span class="badge-sale">-{{ p.discount_pct }}%</span>{% endif %}
+            {% if not p.in_stock %}<span class="badge-out">Esgotado</span>{% endif %}
+          </a>
+          <div class="product-info">
+            <div class="product-cat">{{ p.category.name if p.category else '' }}</div>
+            <a href="{{ url_for('product_detail', id=p.id) }}" class="product-name">{{ p.name }}</a>
+            <div class="product-price">
+              {{ "%.2f"|format(p.price) }}€
+              {% if p.old_price %}<span class="old-price">{{ "%.2f"|format(p.old_price) }}€</span>{% endif %}
+            </div>
+            <div class="product-stars">★★★★★</div>
+            {% if p.in_stock %}
+            <form action="{{ url_for('add_to_cart', id=p.id) }}" method="post">
+              <button type="submit" class="btn-cart">+ Adicionar ao Cesto</button>
+            </form>
+            {% else %}
+            <button class="btn-cart disabled" disabled>Esgotado</button>
+            {% endif %}
+          </div>
+        </div>
+        {% endfor %}
+      </div>
+      {% else %}
+      <div class="empty-state">
+        <div style="font-size:3rem">✝</div>
+        <p>Nenhum produto encontrado.</p>
+        <a href="{{ url_for('products') }}" class="btn-primary">Ver todos</a>
+      </div>
+      {% endif %}
+    </div>
+  </div>
+</div>
+{% endblock %}

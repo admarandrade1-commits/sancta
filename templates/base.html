@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>{% block title %}Sancta — Artigos Religiosos{% endblock %}</title>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700&family=Lato:wght@300;400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+<!-- BARRA DE LOGIN -->
+<div class="login-bar">
+  <div class="login-bar-inner">
+    <div class="login-bar-left">
+      {% if session.get('user_id') %}
+        <span style="color:#ccc">👤 {{ session.get('user_name') }}</span>
+        <a href="{{ url_for('logout') }}" class="btn-registro" style="background:#666">Logout</a>
+      {% else %}
+        <a href="{{ url_for('registro') }}" class="btn-registro">👤 REGISTRO</a>
+        <form action="{{ url_for('login') }}" method="post" style="display:flex;align-items:center;gap:.4rem">
+          <span class="login-sep">LOGIN</span>
+          <input type="email" name="email" placeholder="Email" class="login-input" required>
+          <input type="password" name="password" placeholder="Contraseña" class="login-input" required>
+          <button type="submit" class="login-submit">▶</button>
+        </form>
+      {% endif %}
+    </div>
+    <div class="login-bar-right">
+      <span>🇪🇸</span>
+      
+      <a href="{{ url_for('cart') }}" class="compra-btn">Compra: {% set c = session.get('cart', {})|length %}{{ c }}</a>
+    </div>
+  </div>
+</div>
+
+
+<header class="header-new">
+  <div class="header-new-inner">
+    <a href="{{ url_for('index') }}" class="logo-new">
+      <div class="logo-brab">brab<span>ander</span></div>
+      <div class="logo-brab-sub">articulos<span>religiosos</span></div>
+    </a>
+    <div class="header-new-center">
+      <div><strong>Pedidos y Consultas:</strong> 982 254 805 o 982 253 301</div>
+      <div><strong>Horario:</strong> Lunes a Viernes 9:00 - 14:00h</div>
+    </div>
+    <div class="header-new-right">
+      <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/b/b7/Flag_of_Europe.svg/60px-Flag_of_Europe.svg.png" alt="UE" style="height:50px;display:block;margin:0 auto">
+      <div style="font-size:10px;color:#666;text-align:center;margin-top:4px">Unión Europea</div>
+    </div>
+    <form class="search-form-new" action="{{ url_for('products') }}" method="get">
+      <input type="text" name="q" placeholder="Buscar..." value="{{ request.args.get('q','') }}">
+      <button type="submit">🔍</button>
+    </form>
+  </div>
+</header>
+<nav class="main-nav">
+  <div class="nav-inner">
+    <a href="{{ url_for('index') }}" {% if request.endpoint=='index' %}class="active"{% endif %}>Inicio</a>
+    <a href="{{ url_for('products') }}?categoria=1">Imaginería</a>
+    <a href="{{ url_for('products') }}?categoria=2">Orfebraria</a>
+    <a href="{{ url_for('products') }}?categoria=3">Ornamentos</a>
+    <a href="{{ url_for('products') }}?categoria=6">Cofrade</a>
+    <a href="{{ url_for('products') }}?categoria=5">Regalos</a>
+    <a href="{{ url_for('products') }}">Todos</a>
+  </div>
+</nav>
+<main>
+  {% block content %}{% endblock %}
+</main>
+
+<footer>
+
+  <!-- 2. FAIXA CINZA: envios + redes sociais + colunas de links -->
+  <div class="fe-strip">
+    <div class="fe-strip-inner">
+      <div class="fe-bloco">
+        <div class="fe-titulo">Envíos realizados con:</div>
+        <div class="fe-logos">
+          <span class="logo-envio gls">GLS</span>
+          <span class="logo-envio ups">UPS</span>
+          <span class="logo-envio ontime">Ontime</span>
+        </div>
+        <div class="fe-titulo" style="margin-top:.8rem">Síguenos</div>
+        <div class="fe-social">
+          <a href="https://www.facebook.com" title="Facebook"><img src="https://cdn.jsdelivr.net/npm/simple-icons@v9/icons/facebook.svg" width="20"></a>
+          <a href="https://www.twitter.com" title="Twitter"><img src="https://cdn.jsdelivr.net/npm/simple-icons@v9/icons/twitter.svg" width="20"></a>
+          <a href="https://www.pinterest.com" title="Pinterest"><img src="https://cdn.jsdelivr.net/npm/simple-icons@v9/icons/pinterest.svg" width="20"></a>
+          <a href="https://www.instagram.com" title="Instagram"><img src="https://cdn.jsdelivr.net/npm/simple-icons@v9/icons/instagram.svg" width="20"></a>
+          <a href="#" title="Blog"><img src="https://cdn.jsdelivr.net/npm/simple-icons@v9/icons/blogger.svg" width="20"></a>
+        </div>
+        <div class="fe-optimizado">
+          OPTIMIZADO POR<br>
+          <a href="https://www.smartcommerce.es" target="_blank" style="color:#2196F3;font-size:14px;font-weight:700;text-decoration:none">SmartCommerce</a><br>
+          <small style="color:#999">Digital Business Intelligence</small>
+        </div>
+      </div>
+      <div class="fe-bloco">
+        <div class="fe-titulo">Ayuda y soporte</div>
+        <a href="/quienes-somos">Quiénes somos</a>
+        <a href="#">Tienda em Lugo</a>
+        <a href="/produtos">Catálogo completo</a>
+        <a href="/contacto">Contacto</a>
+      </div>
+      <div class="fe-bloco">
+        <div class="fe-titulo">Legalidad</div>
+        <a href="/envios-pagos">Envíos y pagos</a>
+        <a href="#">Política de privacidade</a>
+        <a href="/privacidad">Cookies</a>
+      </div>
+      <div class="fe-bloco">
+        <div class="fe-titulo">Catálogo</div>
+        <a href="/novedades">Novedades</a>
+        <a href="#">Ofertas</a>
+        <a href="#">Tiendas Religiosas</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- 3. BARRA DOURADA: morada + Trusted Shops -->
+  <div class="fe-barra-dourada">
+    <span>Sancta.pt · 2026 · Primavera 15, Baixo · 27002 Lugo · Tlf: 982 254 805</span>
+    <span>⭐⭐⭐⭐⭐ Trusted Shops · 4.8/5.0</span>
+  </div>
+
+  <!-- 4. LOGOS INSTITUCIONAIS -->
+  <div class="fe-financiamento">
+    <div class="fe-fin-col">
+      <img src="https://www.articulosreligiososbrabander.es/themes/brabander2/_img/LogoXunta.jpg" alt="Xunta de Galicia">
+    </div>
+    <div class="fe-fin-col">
+      <img src="https://www.articulosreligiososbrabander.es/themes/brabander2/_img/subvenci%C3%B3n.jpeg" alt="Subvención">
+    </div>
+    <div class="fe-fin-col">
+      <img src="https://www.articulosreligiososbrabander.es/themes/brabander2/_img/ue_nextgenerationue.png" alt="UE NextGenerationEU">
+    </div>
+    <div class="fe-fin-col">
+      <img src="https://www.articulosreligiososbrabander.es/themes/brabander2/_img/ue_planrecuperacion.png" alt="Plan de Recuperación">
+    </div>
+  </div>
+
+  <!-- 5. COPYRIGHT -->
+  <div class="fe-copyright">
+    <span>© 2026 Sancta Artigos Religiosos · Primavera 15, Baixo · 27002 Lugo</span>
+    <a href="/privacidad">Privacidade</a>
+    <a href="/privacidad">Cookies</a>
+  </div>
+
+</footer>
+
+<script src="{{ url_for('static', filename='js/main.js') }}"></script>
+<!-- Trusted Shops Widget -->
+<div id="trustedShopsCheckout" style="display:none">
+  <span id="tsCheckoutOrderNr"></span>
+  <span id="tsCheckoutBuyerEmail"></span>
+  <span id="tsCheckoutOrderAmount"></span>
+  <span id="tsCheckoutOrderCurrency">EUR</span>
+  <span id="tsCheckoutOrderPaymentType">OTHER</span>
+</div>
+<script>
+(function(){
+  var _tsid = 'X0C345CE6D60C8A8378AB0B4AB9B250F1';
+  _tsConfig = {
+    'yOffset': '0',
+    'variant': 'reviews',
+    'customElementId': '',
+    'trustcardDirection': '',
+    'customBadgeWidth': '145',
+    'customBadgeHeight': '125',
+    'disableResponsive': 'false',
+    'disableTrustbadge': 'false'
+  };
+  var _ts = document.createElement('script');
+  _ts.type = 'text/javascript';
+  _ts.charset = 'utf-8';
+  _ts.async = true;
+  _ts.src = '//widgets.trustedshops.com/js/' + _tsid + '.js';
+  var __ts = document.getElementsByTagName('script')[0];
+  __ts.parentNode.insertBefore(_ts, __ts);
+})();
+</script>
+
+<!-- Widget Trusted Shops visual -->
+<div class="ts-widget">
+  <img src="https://www.articulosreligiososbrabander.es/themes/brabander2/_img/resenas_trusted.png" alt="Trusted Shops">
+  <div class="ts-label">Protección al Comprador</div>
+  <div class="ts-stars">★★★★★</div>
+  <div class="ts-score">4,77</div>
+  <div class="ts-label">Excelente</div>
+</div>
+
+</body>
+</html>

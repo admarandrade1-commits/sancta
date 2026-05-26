@@ -1,0 +1,77 @@
+{% extends 'base.html' %}
+{% block title %}{{ product.name }} — Sancta{% endblock %}
+{% block content %}
+<div class="container" style="padding-top:2rem">
+  <div class="breadcrumb">
+    <a href="{{ url_for('index') }}">Início</a> ›
+    <a href="{{ url_for('products') }}">Produtos</a> ›
+    {% if product.category %}
+    <a href="{{ url_for('products', categoria=product.category_id) }}">{{ product.category.name }}</a> ›
+    {% endif %}
+    <span>{{ product.name }}</span>
+  </div>
+  <div class="detail-layout">
+    <div class="detail-img-wrap">
+      <div class="detail-img">
+        <span style="font-size:8rem">{{ product.emoji }}</span>
+      </div>
+      {% if product.discount_pct > 0 %}
+      <div class="detail-badge-sale">-{{ product.discount_pct }}% DESCONTO</div>
+      {% endif %}
+    </div>
+    <div class="detail-info">
+      {% if product.category %}
+      <div class="product-cat">{{ product.category.icon }} {{ product.category.name }}</div>
+      {% endif %}
+      <h1>{{ product.name }}</h1>
+      <div class="detail-stars">★★★★★ <span>(12 avaliações)</span></div>
+      <div class="detail-price">
+        {{ "%.2f"|format(product.price) }}€
+        {% if product.old_price %}
+        <span class="old-price large">{{ "%.2f"|format(product.old_price) }}€</span>
+        {% endif %}
+      </div>
+      <div class="detail-stock {% if product.in_stock %}in{% else %}out{% endif %}">
+        {% if product.in_stock %}✓ Em stock ({{ product.stock }} unidades){% else %}✗ Esgotado{% endif %}
+      </div>
+      <p class="detail-desc">{{ product.description }}</p>
+      {% if product.in_stock %}
+      <form action="{{ url_for('add_to_cart', id=product.id) }}" method="post" class="detail-form">
+        <div class="qty-row">
+          <label>Quantidade:</label>
+          <input type="number" name="qty" value="1" min="1" max="{{ product.stock }}" class="qty-input">
+        </div>
+        <button type="submit" class="btn-primary big">+ Adicionar ao Cesto</button>
+      </form>
+      {% endif %}
+      <div class="detail-meta">
+        <div>✝ Referência: #{{ product.id }}</div>
+        <div>🚚 Envio 24–48h</div>
+        <div>🔒 Pagamento Seguro</div>
+      </div>
+    </div>
+  </div>
+  {% if related %}
+  <div class="section" style="margin-top:3rem">
+    <div class="section-header">
+      <div class="section-label">✦ Relacionados</div>
+      <h2>Também pode gostar</h2>
+      <div class="gold-line"></div>
+    </div>
+    <div class="product-grid cols-3">
+      {% for p in related %}
+      <div class="product-card">
+        <a href="{{ url_for('product_detail', id=p.id) }}" class="product-img">
+          <span class="product-emoji">{{ p.emoji }}</span>
+        </a>
+        <div class="product-info">
+          <a href="{{ url_for('product_detail', id=p.id) }}" class="product-name">{{ p.name }}</a>
+          <div class="product-price">{{ "%.2f"|format(p.price) }}€</div>
+        </div>
+      </div>
+      {% endfor %}
+    </div>
+  </div>
+  {% endif %}
+</div>
+{% endblock %}

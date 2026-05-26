@@ -1,0 +1,42 @@
+{% extends 'base.html' %}
+{% block title %}Cesto de Compras — Sancta{% endblock %}
+{% block content %}
+<div class="container" style="padding-top:2rem; max-width:800px">
+  <div class="section-header">
+    <h2>🛒 Cesto de Compras</h2>
+    <div class="gold-line"></div>
+  </div>
+  {% if items %}
+  <div class="cart-table">
+    {% for item in items %}
+    <div class="cart-row">
+      <div class="cart-img">{{ item.product.emoji }}</div>
+      <div class="cart-name">
+        <a href="{{ url_for('product_detail', id=item.product.id) }}">{{ item.product.name }}</a>
+        <div class="cart-cat">{{ item.product.category.name if item.product.category else '' }}</div>
+      </div>
+      <div class="cart-qty">x{{ item.qty }}</div>
+      <div class="cart-subtotal">{{ "%.2f"|format(item.subtotal) }}€</div>
+      <div><a href="{{ url_for('remove_from_cart', id=item.product.id) }}" class="cart-remove">✕</a></div>
+    </div>
+    {% endfor %}
+  </div>
+  <div class="cart-footer">
+    <div class="cart-total">
+      Total: <strong>{{ "%.2f"|format(total) }}€</strong>
+      <small>(IVA incluído)</small>
+    </div>
+    <div class="cart-actions">
+      <a href="{{ url_for('products') }}" class="btn-outline">← Continuar a comprar</a>
+      <a href="{{ url_for('checkout') }}" class="btn-primary">Finalizar Encomenda →</a>
+    </div>
+  </div>
+  {% else %}
+  <div class="empty-state">
+    <div style="font-size:3rem">🛒</div>
+    <p>O seu cesto está vazio.</p>
+    <a href="{{ url_for('products') }}" class="btn-primary">Ver Produtos</a>
+  </div>
+  {% endif %}
+</div>
+{% endblock %}
