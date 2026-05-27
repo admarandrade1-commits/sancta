@@ -1,0 +1,107 @@
+{% extends 'base.html' %}
+{% block title %}Admin — Sancta{% endblock %}
+{% block content %}
+<div class="container" style="padding:2rem 0">
+  <div class="section-header">
+    <div class="section-label">✦ Gestão</div>
+    <h2>Painel de Administração</h2>
+    <div class="gold-line"></div>
+  </div>
+
+  <!-- Estatísticas -->
+  <div class="admin-stats">
+    <div class="admin-stat">
+      <div class="stat-num">{{ total_products }}</div>
+      <div class="stat-label">Produtos</div>
+    </div>
+    <div class="admin-stat">
+      <div class="stat-num">{{ total_orders }}</div>
+      <div class="stat-label">Encomendas</div>
+    </div>
+    <div class="admin-stat">
+      <div class="stat-num">{{ total_users }}</div>
+      <div class="stat-label">Utilizadores</div>
+    </div>
+    <div class="admin-stat">
+      <div class="stat-num">{{ total_revenue }}€</div>
+      <div class="stat-label">Receita Total</div>
+    </div>
+  </div>
+
+  <!-- Tabs -->
+  <div class="admin-tabs">
+    <a href="/admin?tab=products" class="admin-tab {% if tab=='products' %}active{% endif %}">📦 Produtos</a>
+    <a href="/admin?tab=orders" class="admin-tab {% if tab=='orders' %}active{% endif %}">🛒 Encomendas</a>
+    <a href="/admin?tab=users" class="admin-tab {% if tab=='users' %}active{% endif %}">👤 Utilizadores</a>
+  </div>
+
+  <!-- Produtos -->
+  {% if tab == 'products' %}
+  <div class="admin-section">
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:1rem">
+      <h3>Produtos</h3>
+      <a href="/admin/produto/novo" class="btn-primary" style="font-size:11px;padding:.5rem 1rem">+ Novo Produto</a>
+    </div>
+    <table class="admin-table">
+      <thead><tr><th>#</th><th>Imagem</th><th>Nome</th><th>Preço</th><th>Stock</th><th>Categoria</th><th>Ações</th></tr></thead>
+      <tbody>
+        {% for p in products %}
+        <tr>
+          <td>{{ p.id }}</td>
+          <td>{% if p.image_url %}<img src="{{ p.image_url }}" style="width:40px;height:40px;object-fit:contain">{% else %}{{ p.emoji }}{% endif %}</td>
+          <td>{{ p.name }}</td>
+          <td>{{ "%.2f"|format(p.price) }}€</td>
+          <td>{{ p.stock }}</td>
+          <td>{{ p.category.name if p.category else '-' }}</td>
+          <td>
+            <a href="/admin/produto/{{ p.id }}/editar" class="btn-admin-edit">✏️</a>
+            <a href="/admin/produto/{{ p.id }}/apagar" class="btn-admin-del" onclick="return confirm('Apagar?')">🗑️</a>
+          </td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+
+  <!-- Encomendas -->
+  {% elif tab == 'orders' %}
+  <div class="admin-section">
+    <h3 style="margin-bottom:1rem">Encomendas</h3>
+    <table class="admin-table">
+      <thead><tr><th>#</th><th>Nome</th><th>Email</th><th>Total</th><th>Estado</th><th>Data</th></tr></thead>
+      <tbody>
+        {% for o in orders %}
+        <tr>
+          <td>{{ o.id }}</td>
+          <td>{{ o.name }}</td>
+          <td>{{ o.email }}</td>
+          <td>{{ "%.2f"|format(o.total) }}€</td>
+          <td><span class="badge-status">{{ o.status }}</span></td>
+          <td>{{ o.created_at.strftime('%d/%m/%Y') }}</td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+
+  <!-- Utilizadores -->
+  {% elif tab == 'users' %}
+  <div class="admin-section">
+    <h3 style="margin-bottom:1rem">Utilizadores</h3>
+    <table class="admin-table">
+      <thead><tr><th>#</th><th>Nome</th><th>Email</th><th>Registado</th></tr></thead>
+      <tbody>
+        {% for u in users %}
+        <tr>
+          <td>{{ u.id }}</td>
+          <td>{{ u.name }}</td>
+          <td>{{ u.email }}</td>
+          <td>{{ u.created_at.strftime('%d/%m/%Y') }}</td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+  {% endif %}
+</div>
+{% endblock %}

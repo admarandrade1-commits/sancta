@@ -1,0 +1,59 @@
+{% extends 'base.html' %}
+{% block title %}{{ 'Editar' if product else 'Novo' }} Produto — Admin{% endblock %}
+{% block content %}
+<div class="container" style="padding:2rem 0;max-width:600px">
+  <div class="section-header">
+    <h2>{{ 'Editar' if product else 'Novo' }} Produto</h2>
+    <div class="gold-line"></div>
+  </div>
+  <form class="checkout-form" action="{{ '/admin/produto/'+product.id|string+'/editar' if product else '/admin/produto/novo' }}" method="post">
+    <div class="form-group">
+      <label>Nome *</label>
+      <input type="text" name="name" required value="{{ product.name if product else '' }}">
+    </div>
+    <div class="form-group">
+      <label>Preço *</label>
+      <input type="number" name="price" step="0.01" required value="{{ product.price if product else '' }}">
+    </div>
+    <div class="form-group">
+      <label>Preço antigo</label>
+      <input type="number" name="old_price" step="0.01" value="{{ product.old_price if product and product.old_price else '' }}">
+    </div>
+    <div class="form-group">
+      <label>Stock *</label>
+      <input type="number" name="stock" required value="{{ product.stock if product else 0 }}">
+    </div>
+    <div class="form-group">
+      <label>Descrição</label>
+      <textarea name="description" rows="3">{{ product.description if product else '' }}</textarea>
+    </div>
+    <div class="form-group">
+      <label>URL da Imagem</label>
+      <input type="text" name="image_url" value="{{ product.image_url if product and product.image_url else '' }}">
+    </div>
+    <div class="form-group">
+      <label>Emoji</label>
+      <input type="text" name="emoji" value="{{ product.emoji if product else '✝️' }}">
+    </div>
+    <div class="form-group">
+      <label>Categoria</label>
+      <select name="category_id">
+        {% for cat in categories %}
+        <option value="{{ cat.id }}" {% if product and product.category_id == cat.id %}selected{% endif %}>{{ cat.name }}</option>
+        {% endfor %}
+      </select>
+    </div>
+    <div class="form-group">
+      <label>Destaque na página inicial?</label>
+      <select name="featured">
+        <option value="1" {% if product and product.featured %}selected{% endif %}>Sim</option>
+        <option value="0" {% if not product or not product.featured %}selected{% endif %}>Não</option>
+      </select>
+    </div>
+    <div class="form-actions">
+      <a href="/admin?tab=products" class="btn-outline">← Cancelar</a>
+      <button type="submit" class="btn-primary">Guardar ✓</button>
+    </div>
+  </form>
+</div>
+{% endblock %}

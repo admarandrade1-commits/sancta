@@ -208,6 +208,100 @@ def novedades():
     products = Product.query.order_by(Product.id.desc()).limit(20).all()
     return render_template('novedades.html', products=products)
 
+
+# ── ADMIN ──────────────────────────────────────────────────────────────────
+ADMIN_PASSWORD = 'sancta2026'
+
+def admin_required(f):
+    from functools import wraps
+    @wraps(f)
+    def decorated(*args, **kwargs):
+        if not session.get('is_admin'):
+            return redirect('/admin/login')
+        return f(*args, **kwargs)
+    return decorated
+
+@app.route('/admin/login', methods=['GET', 'POST'])
+def admin_login():
+    if request.method == 'POST':
+        if request.form.get('password') == ADMIN_PASSWORD:
+            session['is_admin'] = True
+            return redirect('/admin')
+        return render_template('admin_login.html', error='Password incorreta!')
+    return render_template('admin_login.html')
+
+@app.route('/admin/logout')
+def admin_logout():
+    session.pop('is_admin', None)
+    return redirect('/')
+
+@app.route('/admin')
+@admin_required
+def admin():
+    tab = request.args.get('tab', 'products')
+    total_products = Product.query.count()
+    total_orders = Order.query.count()
+    total_users = User.query.count()
+    orders = Order.query.all()
+    total_revenue = sum(o.total for o in orders)
+    return render_template('admin.html',
+        tab=tab,
+        products=Product.query.all(),
+        orders=orders,
+        users=User.query.all(),
+        categories=Category.query.all(),
+        total_products=total_products,
+        total_orders=total_orders,
+        total_users=total_users,
+        total_revenue='%.2f' % total_revenue
+    )
+
+@app.route('/admin/produto/novo', methods=['GET', 'POST'])
+@admin_required
+def admin_novo_produto():
+    if request.method == 'POST':
+        p = Product(
+            name=request.form['name'],
+            price=float(request.form['price']),
+            old_price=float(request.form['old_price']) if request.form['old_price'] else None,
+            stock=int(request.form['stock']),
+            description=request.form['description'],
+            image_url=request.form['image_url'] or None,
+            emoji=request.form['emoji'],
+            category_id=int(request.form['category_id']),
+            featured=request.form['featured'] == '1'
+        )
+        db.session.add(p)
+        db.session.commit()
+        return redirect('/admin?tab=products')
+    return render_template('admin_produto.html', product=None, categories=Category.query.all())
+
+@app.route('/admin/produto/<int:id>/editar', methods=['GET', 'POST'])
+@admin_required
+def admin_editar_produto(id):
+    p = Product.query.get_or_404(id)
+    if request.method == 'POST':
+        p.name = request.form['name']
+        p.price = float(request.form['price'])
+        p.old_price = float(request.form['old_price']) if request.form['old_price'] else None
+        p.stock = int(request.form['stock'])
+        p.description = request.form['description']
+        p.image_url = request.form['image_url'] or None
+        p.emoji = request.form['emoji']
+        p.category_id = int(request.form['category_id'])
+        p.featured = request.form['featured'] == '1'
+        db.session.commit()
+        return redirect('/admin?tab=products')
+    return render_template('admin_produto.html', product=p, categories=Category.query.all())
+
+@app.route('/admin/produto/<int:id>/apagar')
+@admin_required
+def admin_apagar_produto(id):
+    p = Product.query.get_or_404(id)
+    db.session.delete(p)
+    db.session.commit()
+    return redirect('/admin?tab=products')
+
 if __name__ == '__main__':
     with app.app_context():
         db.create_all()

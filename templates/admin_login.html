@@ -1,0 +1,20 @@
+{% extends 'base.html' %}
+{% block title %}Admin Login — Sancta{% endblock %}
+{% block content %}
+<div class="container" style="padding:3rem 0;max-width:400px">
+  <div class="section-header">
+    <h2>🔐 Admin</h2>
+    <div class="gold-line"></div>
+  </div>
+  <form class="checkout-form" action="/admin/login" method="post">
+    {% if error %}<div class="flash flash-error">{{ error }}</div>{% endif %}
+    <div class="form-group">
+      <label>Password</label>
+      <input type="password" name="password" required placeholder="Password de administrador">
+    </div>
+    <div class="form-actions">
+      <button type="submit" class="btn-primary">Entrar →</button>
+    </div>
+  </form>
+</div>
+{% endblock %}
