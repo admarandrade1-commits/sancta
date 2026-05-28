@@ -324,3 +324,4 @@ input,textarea,button,select{font-family:inherit;font-size:inherit}
 .admin-table tr:hover td{background:#faf7f2}
 .btn-admin-edit{background:#fff3e0;color:#e87722;border:1px solid #e87722;padding:3px 8px;border-radius:3px;font-size:12px;text-decoration:none;margin-right:4px}
 .btn-admin-del{background:#ffebee;color:#c62828;border:1px solid #c62828;padding:3px 8px;border-radius:3px;font-size:12px;text-decoration:none}
+.detail-img img{width:100%;height:100%;object-fit:contain;padding:1rem}
